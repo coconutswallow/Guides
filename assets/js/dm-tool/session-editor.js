@@ -375,13 +375,12 @@ function bindEvents() {
             if (!item) return;
 
             if (item.dataset.target === 'view-session-output') {
+                Rows.syncSessionPlayersFromMaster(callbacks, true);
+                updateSessionCalculations();
                 generateAllOutputs();
             }
             if (item.dataset.target === 'view-mal-update') {
                 IO.generateMALUpdate(cachedDisplayName);
-            }
-            if (item.dataset.target === 'view-session-details') {
-                Rows.syncSessionPlayersFromMaster(callbacks);
             }
         });
     }
@@ -1152,6 +1151,9 @@ function initTemplateLogic() {
         btnSaveGame.addEventListener('click', async () => {
             const urlParams = new URLSearchParams(window.location.search);
             let sessionId = urlParams.get('id');
+            if (window._sessionCallbacks) {
+                Rows.syncSessionPlayersFromMaster(window._sessionCallbacks, true);
+            }
             const formData = IO.getFormData();
             const title = document.getElementById('header-game-name').value || "Untitled Session";
             const dateInput = document.getElementById('inp-start-datetime');
@@ -1202,7 +1204,9 @@ function initTemplateLogic() {
                 }
             } catch (err) {
                 console.error('Error saving session:', err);
-                alert("Error saving session: " + (err.message || "Please check your network connection."));
+                const msg = "Error saving session: " + (err.message || "Please check your network connection.");
+                showEditorBanner(msg, 'error');
+                alert(msg);
                 btn.innerText = originalText;
                 btn.classList.remove('button-success');
             }

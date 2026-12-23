@@ -113,10 +113,10 @@ export function scrapeColumn(colId) {
             });
         });
 
-        // Parse the card title to extract source and level info
-        const titleText = card.querySelector('.card-title')?.innerText || "";
-        const source = titleText.split(' - ')[0] || "Unknown";
-        const lvl = titleText.match(/Lvl (\d+)/)?.[1] || "";
+        // Extract source and level info from card dataset, falling back to title text
+        const titleText = card.querySelector('.card-title, h3')?.textContent?.trim() || "";
+        const source = card.dataset.source || titleText.split(' - ')[0] || "Unknown";
+        const lvl = card.dataset.lvl || titleText.match(/Lvl (\d+)/i)?.[1] || "";
 
         feats.push({
             name: card.querySelector('.feat-name')?.value || "",
@@ -692,6 +692,8 @@ export function generateFeatCards(colId, saved = null) {
 
             const card = document.createElement('div');
             card.className = 'form-section feat-card';
+            card.dataset.source = cls;
+            card.dataset.lvl = String(milestone);
             card.innerHTML = `
                 <h3>${cls} - Lvl ${milestone} ASI/Feat</h3>
                 <div class="form-group">

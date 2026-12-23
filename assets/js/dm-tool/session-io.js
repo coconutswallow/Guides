@@ -441,8 +441,7 @@ export async function generateSessionLogOutput(dmDiscordId, dmDisplayName) {
     const gameFormat = state.header.game_type || "N/A";
 
     const sessionNotes = state.session_log.notes || "";
-    const hasSessionData = sessionNotes.trim().length > 0;
-    const appsType = hasSessionData ? "Prefilled" : (state.header.apps_type || "N/A");
+    const appsType = state.header.apps_type || "N/A";
 
     const sessionHours = state.session_log.hours || 3;
     const sessionSummary = state.session_log.summary || "";

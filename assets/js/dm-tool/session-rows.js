@@ -498,6 +498,7 @@ export function getSessionRosterData() {
  */
 export function syncSessionPlayersFromMaster(callbacks, suppressUpdate = false) {
     const listContainer = document.getElementById('session-roster-list');
+    if (!listContainer) return;
     const masterData = getMasterRosterData();
     const sessionCards = Array.from(listContainer.querySelectorAll('.player-card'));
 

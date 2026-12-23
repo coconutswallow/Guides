@@ -269,6 +269,11 @@ export async function loadSession(sessionId) {
  */
 export async function saveSession(sessionId, formData, metadata = {}) {
     try {
+        const { data: { user }, error: authError } = await supabase.auth.getUser();
+        if (authError || !user) {
+            throw new Error("Your login session has expired. Please log in again in another tab (to keep your unsaved changes) and then retry saving.");
+        }
+
         const updatePayload = {
             form_data: formData,
             updated_at: new Date().toISOString()
@@ -285,11 +290,14 @@ export async function saveSession(sessionId, formData, metadata = {}) {
             const { data, error } = await supabase
                 .from('session_logs')
                 .update(updatePayload)
-                .eq('id', sessionId);
+                .eq('id', sessionId)
+                .select('id');
 
-            if (!error) {
+            if (!error && Array.isArray(data) && data.length > 0) {
                 updateSuccess = true;
                 updateResult = data;
+            } else if (!error) {
+                console.warn('Update via PATCH affected 0 rows, attempting upsert fallback.');
             } else {
                 console.warn('Update via PATCH returned error, attempting upsert fallback:', error);
             }
@@ -303,7 +311,6 @@ export async function saveSession(sessionId, formData, metadata = {}) {
 
         // Fallback: If PATCH is blocked by browser CORS preflight / network restrictions,
         // use upsert via POST (resolution=merge-duplicates) which is universally allowed.
-        const { data: { user } } = await supabase.auth.getUser();
         const upsertPayload = {
             id: sessionId,
             ...updatePayload
@@ -317,9 +324,13 @@ export async function saveSession(sessionId, formData, metadata = {}) {
 
         const { data, error } = await supabase
             .from('session_logs')
-            .upsert(upsertPayload, { onConflict: 'id' });
+            .upsert(upsertPayload, { onConflict: 'id' })
+            .select('id');
 
         if (error) throw error;
+        if (!Array.isArray(data) || data.length === 0) {
+            throw new Error("Save did not update any session record. Your session may have expired or you do not have permission to edit this session.");
+        }
         return data;
     } catch (err) {
         console.error('Error saving session:', err);
