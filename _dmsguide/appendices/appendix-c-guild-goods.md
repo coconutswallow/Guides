@@ -11,7 +11,7 @@ Guild Goods is a DM shop system that allows Dungeon Masters to earn currency for
 
 ### How It Works
 * **Earning GG:** DMs earn **1 Guild Good (GG)** each time they run a game.
-* **Forgoing Loot:** DMs have the option to forgo rolling loot for a session to earn **1 additional GG** (2 GG total).
+* **Forgoing Loot:** DMs have the option to forgo rolling DM loot for a session to earn **1 additional GG** (2 GG total).
 * **Spending GG:** You can spend your earned GG on any of the items listed below:
 
 ### Guild Goods Catalog
@@ -20,11 +20,11 @@ Guild Goods is a DM shop system that allows Dungeon Masters to earn currency for
 |---|---|---|
 | 1 GG | Replace loot roll with a Pet | — |
 | 1 GG | Gain a Trinket | — |
-| 1 GG | Add up to 2 official Minor Properties to DM Loot obtained from the session or redeemed from this shop | Maximum of 2 Minor Properties per item. Excludes Guardian and Unbreakable. Choices for properties such as Language or Sentinel must be declared immediately. |
+| 1 GG | Add up to 2 official Minor Properties to DM Loot obtained from this session or redeemed from this shop | Maximum of 2 Minor Properties per item. Excludes Guardian and Unbreakable. Choices for properties such as Language or Sentinel must be declared immediately. |
 | 1 GG | Gain 2 Renown with a Faction | Must already have at least 1 Renown with the Faction. |
 | 1 GG | 1 hour of DM EXP | — |
 | 2 GG | Gain a seasonal T0 award | Must be from an ongoing event. |
-| 2 GG | 1 free A La Carte Rework Token | — |
+| 2 GG | 1 free A La Carte Rework Token | This is equal to one change. |
 | 5 GG | Learn 1 Language | Must be from the Standard list. |
 | 5 GG | Gain a Parcel of Land | Must be in a major city outside of Hawthorne, as described in the Allowed Content. |
 | 8 GG | 25% off the total cost of a Story Rework | — |
@@ -57,7 +57,7 @@ All Guild Goods balances and transactions are tracked through the Hawthorne bot:
   * **Allowed Channels:** `#downtime`
 
 * **`/hggoods balance`** - Check your current GG balance.
-  * **Allowed Channels:** `#downtime`, `#treasure-log`, `#avrea-lookup`
+  * **Allowed Channels:** `#avrae-lookup`
 
 ### Session & Treasure Log Formatting
 
