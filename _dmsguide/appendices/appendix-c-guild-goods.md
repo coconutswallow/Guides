@@ -12,7 +12,37 @@ Guild Goods is a DM shop system that allows Dungeon Masters to earn currency for
 ### How It Works
 * **Earning GG:** DMs earn **1 Guild Good (GG)** each time they run a game.
 * **Forgoing Loot:** DMs have the option to forgo rolling loot for a session to earn **1 additional GG** (2 GG total).
-* **Spending GG:** You can spend your earned GG on any of the items listed in the [Guild Goods Shop Catalog](https://docs.google.com/document/d/1eeQD5ul9Tl2CB41KaamXtm2YO-rvdpNDFANuteT9rpg/edit?tab=t.0).
+* **Spending GG:** You can spend your earned GG on any of the items listed below:
+
+### Guild Goods Catalog
+
+| Cost | Reward | Restrictions / Conditions |
+|---|---|---|
+| 1 GG | Replace loot roll with a Pet | — |
+| 1 GG | Gain a Trinket | — |
+| 1 GG | Add up to 2 official Minor Properties to DM Loot obtained from the session or redeemed from this shop | Maximum of 2 Minor Properties per item. Excludes Guardian and Unbreakable. Choices for properties such as Language or Sentinel must be declared immediately. |
+| 1 GG | Gain 2 Renown with a Faction | Must already have at least 1 Renown with the Faction. |
+| 1 GG | 1 hour of DM EXP | — |
+| 2 GG | Gain a seasonal T0 award | Must be from an ongoing event. |
+| 2 GG | 1 free A La Carte Rework Token | — |
+| 5 GG | Learn 1 Language | Must be from the Standard list. |
+| 5 GG | Gain a Parcel of Land | Must be in a major city outside of Hawthorne, as described in the Allowed Content. |
+| 8 GG | 25% off the total cost of a Story Rework | — |
+| 10 GG | New Level 11 PC | Starts with 2 T0, 3 T1, and 1 T2. |
+| 30 GG | New Level 17 PC | Starts with 2 T0, 4 T1, 3 T2, and 1 T3. Redeemable once per calendar year. |
+| 6 GG | Replace loot roll with a choice of T1/T2/T3/T4 Consumable, Charm, or Mount | Recipient must be of the appropriate tier. |
+| 12 GG | Replace loot roll with a choice of T1/T2/T3/T4 Permanent, Dark Gift, or Supernatural Gift | Recipient must be of the appropriate tier. |
+| 18 GG | Replace loot roll with a choice of T1+/T2+/T3+ Consumable, Charm, or Mount | Recipient must be of the appropriate tier. |
+| 36 GG | Replace loot roll with a choice of T1+/T2+/T3+ Permanent, Dark Gift, or Supernatural Gift | Recipient must be of the appropriate tier. |
+| 30 GG | Replace loot roll with a choice of T4+ Consumable, Charm, or Mount | Recipient must be of the appropriate tier. |
+| 60 GG | Replace loot roll with a choice of T4+ Permanent, Dark Gift, or Supernatural Gift | Recipient must be of the appropriate tier. |
+| 48 GG | Replace loot roll with a choice of TS Consumable, Charm, or Mount | Recipient must be of the appropriate tier. |
+| 96 GG | Replace loot roll with a choice of TS Permanent, Dark Gift, or Supernatural Gift | Recipient must be of the appropriate tier. |
+| 15 GG | Gain a Sailing Ship | Awarded to a character of your choice. |
+| 30 GG | Gain a Warship | Awarded to a character of your choice. |
+| 35 GG | Gain a Wasp | Awarded to a character of your choice. |
+| 60 GG | Gain a Starmoth | Awarded to a character of your choice. |
+
 
 ### Hawthorne Bot Commands
 
